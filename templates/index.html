@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>在线留言板</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 20px auto; }
+        .msg { border-bottom: 1px solid #ccc; padding: 10px; }
+        .msg small { color: #888; }
+        form { margin-bottom: 30px; }
+        input, textarea { display: block; width: 100%; margin: 5px 0; padding: 8px; }
+    </style>
+</head>
+<body>
+<h1>📝 留言板</h1>
+<form method="post">
+    <input name="nickname" placeholder="你的昵称" required>
+    <textarea name="content" placeholder="说点什么..." rows="3" required></textarea>
+    <button type="submit">发布留言</button>
+</form>
+
+{% for msg in messages %}
+<div class="msg">
+    <strong>{{ msg[1] }}</strong>
+    <small>{{ msg[3] }}</small>
+    <p>{{ msg[2] }}</p>
+    <a href="{{ url_for('delete', msg_id=msg[0]) }}" onclick="return confirm('确认删除？')">删除</a>
+</div>
+{% else %}
+<p>暂无留言，快来发布第一条吧！</p>
+{% endfor %}
+</body>
+</html>

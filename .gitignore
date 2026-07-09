@@ -1,0 +1,16 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 数据库文件（SQLite）
+*.db
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE 配置（如果你用 PyCharm 或 VSCode）
+.idea/
+.vscode/
